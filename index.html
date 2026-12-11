@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Smart Hostel Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🏨 HostelHub</h1>
+    <p>Smart Hostel Attendance & Mess Tracker</p>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('students')">Students</button>
+    <button onclick="showSection('attendance')">Attendance</button>
+    <button onclick="showSection('mess')">Mess Tracker</button>
+    <button onclick="showSection('waste')">Food Waste</button>
+</nav>
+
+<main>
+    <section id="dashboard" class="section">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="total">0</p>
+            </div>
+            <div class="card">
+                <h3>Present Today</h3>
+                <p id="present">0</p>
+            </div>
+            <div class="card">
+                <h3>Meals Recorded</h3>
+                <p id="meals">0</p>
+            </div>
+            <div class="card">
+                <h3>Food Waste (kg)</h3>
+                <p id="wasteTotal">0</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="students" class="section hidden">
+        <h2>Student Registration</h2>
+        <input id="studentName" placeholder="Student Name">
+        <input id="usn" placeholder="USN">
+        <input id="room" placeholder="Room Number">
+        <button onclick="addStudent()">Add Student</button>
+        <div id="studentList"></div>
+    </section>
+
+    <section id="attendance" class="section hidden">
+        <h2>Attendance Management</h2>
+        <div id="attendanceList"></div>
+    </section>
+
+    <section id="mess" class="section hidden">
+        <h2>Mess Meal Tracker</h2>
+        <select id="mealStudent"></select>
+        <select id="mealType">
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Dinner</option>
+        </select>
+        <button onclick="recordMeal()">Record Meal</button>
+        <div id="mealList"></div>
+    </section>
+
+    <section id="waste" class="section hidden">
+        <h2>Food Waste Monitoring</h2>
+        <input type="number" id="wasteAmount" placeholder="Waste in kg">
+        <button onclick="addWaste()">Record Waste</button>
+        <p id="wasteMessage"></p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
